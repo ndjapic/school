@@ -72,15 +72,16 @@
 ### Рационални бројеви 2 / 4
 
 | [Фотографије][6061]
-| [Квиз1][6062]
-| [Квиз2][6063]
-| [Квиз2][6064]
+| Домаћи
+| [1][6062]
+| [2][6062]
+| [3][6062]
 |
 
 [6061]: https://photos.app.goo.gl/MiTet8BE7n3FqF7x8 "Фотографије табле"
-[6062]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/kviz1/index.html "Први квиз из операција са рационалним бројевима"
-[6063]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/kviz2/index.html "Други квиз из операција са рационалним бројевима"
-[6064]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/kviz3/index.html "Трећи квиз из операција са рационалним бројевима"
+[6062]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/domaci1/index.html "Први домаћи задатак из операција са рационалним бројевима"
+[6063]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/domaci2/index.html "Други домаћи задатак из операција са рационалним бројевима"
+[6064]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/domaci3/index.html "Трећи домаћи задатак из операција са рационалним бројевима"
 
 #### Џемини упити за контролни задатак
 
