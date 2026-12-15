@@ -151,7 +151,9 @@
 ### Линеарне неједначине
 
 | [Фотографије][851]
+| [Квиз1][852]
 |
 
 [851]: https://photos.app.goo.gl/LLLAgWctAd8jGLMk6 "Фотографије табле"
+[852]: https://ndjapic.github.io/school/2026-nastava/mat8/04-jednacine/kviz1/index.html "Први квиз из градива за контролни задатак"
 
