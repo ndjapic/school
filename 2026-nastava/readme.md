@@ -76,12 +76,14 @@
 | [1][6062]
 | [2][6063]
 | [3][6064]
+| [4][6065]
 |
 
 [6061]: https://photos.app.goo.gl/MiTet8BE7n3FqF7x8 "Фотографије табле"
 [6062]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/domaci1/index.html "Први домаћи задатак из операција са рационалним бројевима"
 [6063]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/domaci2/index.html "Други домаћи задатак из операција са рационалним бројевима"
 [6064]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/domaci3/index.html "Трећи домаћи задатак из операција са рационалним бројевима"
+[6064]: https://ndjapic.github.io/school/2026-nastava/mat6/06-racionalni2/domaci4/index.html "Четврти домаћи задатак из операција са рационалним бројевима"
 
 #### Џемини упити за контролни задатак
 
