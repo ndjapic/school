@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домаћи задатак 2: Линеарне једначине и неједначине (8. разред)</title>
+
+    <!-- Google Fonts: Inter (подржава српску ћирилицу) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS преко CDN-а -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- KaTeX CSS и JS преко CDN-а за рендеровање математичких формула -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Прилагођени стилови за штампу (PDF) и типографију -->
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+        }
+        .katex {
+            font-size: 1.08em;
+        }
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-break-avoid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-clean {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Горња трака (Заглавље) -->
+    <header class="bg-gradient-to-r from-slate-900 via-teal-900 to-emerald-900 text-white shadow-md no-print">
+        <div class="max-w-4xl mx-auto px-4 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-500/20 backdrop-blur-sm flex items-center justify-center font-extrabold text-lg border border-teal-400/30 text-teal-200 shrink-0">
+                    x
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-teal-300 font-semibold">Математика • 8. разред • Сет 2</p>
+                    <h1 class="text-base sm:text-lg font-bold leading-tight">Линеарне једначине и неједначине</h1>
+                </div>
+            </div>
+
+            <!-- Подаци о ученику и штоперица (приказују се током квиза) -->
+            <div id="header-quiz-info" class="hidden flex items-center gap-3">
+                <div class="bg-white/10 border border-white/15 rounded-xl px-3 py-1.5 text-right">
+                    <span id="header-student-name" class="font-semibold text-xs sm:text-sm block leading-tight"></span>
+                    <span id="header-student-class" class="text-teal-200 text-xs block"></span>
+                </div>
+                <div class="bg-teal-950/70 border border-teal-400/30 rounded-xl px-3 py-1.5 flex items-center gap-1.5 font-mono text-sm font-bold text-teal-200" title="Време решавања">
+                    <span aria-hidden="true">⏱</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главни контејнер -->
+    <main class="max-w-4xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
+
+        <!-- 1. ПОЧЕТНИ ЕКРАН -->
+        <section id="start-screen" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-gradient-to-br from-teal-50 via-emerald-50/60 to-white px-6 py-8 sm:px-10 sm:py-10 border-b border-slate-200/70">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-900 border border-teal-200/70 mb-4">
+                    Наставне јединице 36–53 • Сет 2
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Домаћи задатак 2: Линеарне једначине и неједначине (8. разред)
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+                    Овај квиз садржи 15 задатака из градива 8. разреда (наставне јединице 36–53): линеарни изрази, еквивалентне једначине, решавање линеарних и сложенијих једначина, једначине које се своде на линеарне, линеарне неједначине и њихова примена у реалним проблемима.
+                </p>
+
+                <!-- Брзи преглед правила -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+                    <div class="bg-white/95 rounded-xl p-3.5 border border-slate-200/80 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-sm shrink-0">15</div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Задатака</p>
+                            <p class="text-sm font-semibold text-slate-800">4 понуђена одговора</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/95 rounded-xl p-3.5 border border-slate-200/80 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm shrink-0">⏱</div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Време решавања</p>
+                            <p class="text-sm font-semibold text-slate-800">Прати се штоперицом</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/95 rounded-xl p-3.5 border border-slate-200/80 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-sm shrink-0">PDF</div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Завршни извештај</p>
+                            <p class="text-sm font-semibold text-slate-800">Оцена и поступна решења</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма за унос података ученика -->
+            <form id="start-form" class="p-6 sm:p-10 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Име и презиме ученика <span class="text-rose-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="student-name"
+                            required
+                            placeholder="нпр. Марко Јовановић"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition"
+                        >
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Одељење <span class="text-rose-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="student-class"
+                            list="class-suggestions"
+                            required
+                            placeholder="нпр. 8/1"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition"
+                        >
+                        <datalist id="class-suggestions">
+                            <option value="8/1"></option>
+                            <option value="8/2"></option>
+                            <option value="8/3"></option>
+                            <option value="8/4"></option>
+                            <option value="8/5"></option>
+                        </datalist>
+                    </div>
+                </div>
+
+                <div id="start-error" class="hidden text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-4 py-3">
+                    Молимо те да унесеш име и презиме и одељење пре почетка квиза.
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                    <p class="text-xs text-slate-500">
+                        Подаци се приказују искључиво на завршном извештају ради штампања или чувања у PDF формату.
+                    </p>
+                    <button
+                        type="submit"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-semibold shadow-sm hover:shadow transition flex items-center justify-center gap-2 shrink-0"
+                    >
+                        <span>Започни квиз</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 2. ЕКРАН КВИЗА -->
+        <section id="quiz-screen" class="hidden space-y-5">
+
+            <!-- Трака напретка и навигациона мрежа -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div class="font-bold text-slate-900" id="question-counter">Задатак 1 од 15</div>
+                    <div class="text-teal-700 font-semibold" id="answered-counter">Одговорено: 0 / 15</div>
+                </div>
+
+                <!-- Трака напретка -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Навигациона мрежа (1–15) -->
+                <div>
+                    <p class="text-xs font-medium text-slate-500 mb-2">Навигација кроз задатке:</p>
+                    <div id="question-nav" class="grid grid-cols-5 sm:grid-cols-15 gap-1.5 sm:gap-2">
+                        <!-- Генерише се преко JS-а -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Картица са тренутним задатком -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span id="question-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/70">
+                        НЈ
+                    </span>
+                    <span id="question-status-badge" class="text-xs font-medium text-slate-400">
+                        Није одговорено
+                    </span>
+                </div>
+
+                <!-- Текст задатка -->
+                <div id="question-text" class="text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed mb-6">
+                    <!-- Учитава се преко JS-а -->
+                </div>
+
+                <!-- Понуђени одговори -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Учитава се преко JS-а -->
+                </div>
+
+                <!-- Навигациона дугмад -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-6 border-t border-slate-100">
+                    <button
+                        type="button"
+                        id="btn-prev"
+                        class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        ← Претходно
+                    </button>
+
+                    <div class="flex items-center gap-3 ml-auto">
+                        <button
+                            type="button"
+                            id="btn-next"
+                            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition"
+                        >
+                            Следеће →
+                        </button>
+                        <button
+                            type="button"
+                            id="btn-finish"
+                            class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition"
+                        >
+                            Предај домаћи
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ЗАВРШНИ ЕКРАН (ИЗВЕШТАЈ О РЕЗУЛТАТУ) -->
+        <section id="result-screen" class="hidden space-y-6">
+
+            <!-- Сумарна картица -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden print-clean">
+                <div class="bg-gradient-to-r from-slate-900 via-teal-900 to-emerald-900 text-white px-6 py-6 sm:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-teal-300 font-semibold mb-1">
+                                Извештај о урађеном домаћем задатку • Сет 2
+                            </p>
+                            <h2 class="text-xl sm:text-2xl font-extrabold">
+                                Линеарне једначине и неједначине (8. разред)
+                            </h2>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button
+                                type="button"
+                                id="btn-print"
+                                class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-teal-50 font-semibold text-sm shadow-sm transition flex items-center gap-2"
+                            >
+                                <span>🖨️</span>
+                                <span>Штампај / Сачувај PDF</span>
+                            </button>
+                            <button
+                                type="button"
+                                id="btn-retry"
+                                class="px-4 py-2.5 rounded-xl bg-teal-600/80 hover:bg-teal-500 text-white border border-white/20 font-semibold text-sm transition"
+                            >
+                                Покушај поново
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Подаци о ученику и времену -->
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pb-6 border-b border-slate-200/80">
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                            <p class="text-xs text-slate-500 font-medium">Ученик</p>
+                            <p id="res-student-name" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 break-words"></p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                            <p class="text-xs text-slate-500 font-medium">Одељење</p>
+                            <p id="res-student-class" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5"></p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                            <p class="text-xs text-slate-500 font-medium">Датум</p>
+                            <p id="res-date" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5"></p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                            <p class="text-xs text-slate-500 font-medium">Време решавања</p>
+                            <p id="res-time" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 font-mono"></p>
+                        </div>
+                    </div>
+
+                    <!-- Бодови, проценат и оријентациона оцена -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
+                        <div class="rounded-2xl p-5 bg-teal-50 border border-teal-200/70 text-center">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">Освојени бодови</p>
+                            <p id="res-score" class="text-3xl sm:text-4xl font-extrabold text-teal-950 mt-1">0 / 15</p>
+                        </div>
+                        <div class="rounded-2xl p-5 bg-slate-100 border border-slate-200 text-center">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600">Проценат тачности</p>
+                            <p id="res-percent" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">0%</p>
+                        </div>
+                        <div id="res-grade-box" class="rounded-2xl p-5 bg-emerald-50 border border-emerald-200 text-center">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Оријентациона оцена</p>
+                            <p id="res-grade" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">Одличан (5)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Детаљан преглед свих 15 задатака -->
+            <div class="space-y-4">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 px-1">
+                    Детаљан преглед задатака и поступна објашњења
+                </h3>
+                <div id="review-container" class="space-y-4">
+                    <!-- Генерише се преко JS-а -->
+                </div>
+            </div>
+
+            <!-- Доња дугмад -->
+            <div class="flex flex-wrap justify-center gap-3 pt-2 pb-6 no-print">
+                <button
+                    type="button"
+                    id="btn-print-bottom"
+                    class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition"
+                >
+                    🖨️ Штампај / Сачувај PDF
+                </button>
+                <button
+                    type="button"
+                    id="btn-retry-bottom"
+                    class="px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
+                >
+                    Покушај поново
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛ ЗА ПОТВРДУ ПРЕДАЈЕ (уместо window.confirm) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg shrink-0">
+                    !
+                </div>
+                <div>
+                    <h3 id="modal-title" class="text-lg font-bold text-slate-900">Неодговорени задаци</h3>
+                    <p id="modal-message" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                        Ниси одговорио/ла на све задатке. Да ли сигурно желиш да предаш домаћи задатак?
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button
+                    type="button"
+                    id="modal-cancel"
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
+                >
+                    Врати се на квиз
+                </button>
+                <button
+                    type="button"
+                    id="modal-confirm"
+                    class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition"
+                >
+                    Предај домаћи
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-slate-400 no-print">
+        Домаћи задатак 2 • Математика за 8. разред • Наставне јединице 36–53
+    </footer>
+
+    <!-- ЛОГИКА КВИЗА -->
+    <script>
+        /**
+         * Тачно 15 задатака за Домаћи задатак 2 (Линеарне једначине и неједначине — Сет 2).
+         * Сви математички изрази су у LaTeX формату ($...$) за аутоматско KaTeX рендеровање.
+         */
+        const ORIGINAL_QUESTIONS = [
+            {
+                id: 1,
+                badge: "НЈ 36: Линеаран израз",
+                question: "Која је вредност линеарног израза $A(x) = -3x + 7$ за $x = -2$?",
+                correctAnswer: "$13$",
+                options: ["$13$", "$1$", "$-13$", "$-1$"],
+                explanation: "Уврстимо $x = -2$ у израз: $A(-2) = -3 \\cdot (-2) + 7 = 6 + 7 = 13$."
+            },
+            {
+                id: 2,
+                badge: "НЈ 37: Еквивалентне једначине",
+                question: "Која од наведених једначина је еквивалентна једначини $2x - 5 = 9$?",
+                correctAnswer: "$3x - 10 = 11$",
+                options: ["$3x - 10 = 11$", "$2x = 4$", "$x + 5 = 9$", "$3x + 7 = 14$"],
+                explanation: "Из $2x - 5 = 9$ добијамо $2x = 14$, па је $x = 7$. Исто решење има једначина $3x - 10 = 11$, јер је $3x = 21 \\Rightarrow x = 7$."
+            },
+            {
+                id: 3,
+                badge: "НЈ 39–40: Линеарне једначине са заградама",
+                question: "Реши једначину $4(2x - 3) - 3(x - 5) = 18$.",
+                correctAnswer: "$x = 3$",
+                options: ["$x = 3$", "$x = -3$", "$x = 5$", "$x = \\frac{15}{11}$"],
+                explanation: "Ослободимо се заграда: $8x - 12 - 3x + 15 = 18 \\Rightarrow 5x + 3 = 18 \\Rightarrow 5x = 15 \\Rightarrow x = 3$."
+            },
+            {
+                id: 4,
+                badge: "НЈ 41: Сложеније линеарне једначине",
+                question: "Реши једначину $\\frac{2x - 1}{3} - \\frac{x + 2}{4} = \\frac{5}{6}$.",
+                correctAnswer: "$x = 4$",
+                options: ["$x = 4$", "$x = 2$", "$x = -4$", "$x = \\frac{4}{5}$"],
+                explanation: "Помножимо обе стране са $\\text{НЗС}(3, 4, 6) = 12$: $4(2x - 1) - 3(x + 2) = 10 \\Rightarrow 8x - 4 - 3x - 6 = 10 \\Rightarrow 5x - 10 = 10 \\Rightarrow 5x = 20 \\Rightarrow x = 4$."
+            },
+            {
+                id: 5,
+                badge: "НЈ 41: Специјални случајеви једначина",
+                question: "Одреди скуп решења једначине $3(2x - 1) - 2(3x + 4) = -11$.",
+                correctAnswer: "Сваки реалан број ($x \\in \\mathbb{R}$)",
+                options: [
+                    "Сваки реалан број ($x \\in \\mathbb{R}$)",
+                    "Нема решења ($x \\in \\emptyset$)",
+                    "$x = 0$",
+                    "$x = -11$"
+                ],
+                explanation: "Сређивањем леве стране добијамо $6x - 3 - 6x - 8 = -11 \\Rightarrow 0 \\cdot x - 11 = -11 \\Rightarrow 0 \\cdot x = 0$. Једначина је неодређена, па је решење сваки реалан број ($x \\in \\mathbb{R}$)."
+            },
+            {
+                id: 6,
+                badge: "НЈ 42–44: Примена линеарних једначина",
+                question: "Збир три узастопна парна броја је $78$. Који је највећи од тих бројева?",
+                correctAnswer: "$28$",
+                options: ["$28$", "$24$", "$26$", "$30$"],
+                explanation: "Означимо бројеве са $x$, $x + 2$ и $x + 4$. Тада је $x + (x + 2) + (x + 4) = 78 \\Rightarrow 3x + 6 = 78 \\Rightarrow 3x = 72 \\Rightarrow x = 24$. Највећи број је $x + 4 = 24 + 4 = 28$."
+            },
+            {
+                id: 7,
+                badge: "НЈ 42–44: Примена линеарних једначина — геометрија",
+                question: "Обим једнакокраког троугла је $44\\text{ cm}$. Крак је за $4\\text{ cm}$ дужи од основице. Колика је дужина крака?",
+                correctAnswer: "$16\\text{ cm}$",
+                options: ["$16\\text{ cm}$", "$12\\text{ cm}$", "$14\\text{ cm}$", "$18\\text{ cm}$"],
+                explanation: "Нека је основица $a$, а крак $b = a + 4$. Из услова $a + 2(a + 4) = 44$ добијамо $3a + 8 = 44 \\Rightarrow 3a = 36 \\Rightarrow a = 12\\text{ cm}$. Дужина крака је $b = 12 + 4 = 16\\text{ cm}$."
+            },
+            {
+                id: 8,
+                badge: "НЈ 45–46: Једначине које се своде на линеарне",
+                question: "Реши једначину $(x - 3)^2 - (x - 5)(x + 5) = 16$.",
+                correctAnswer: "$x = 3$",
+                options: ["$x = 3$", "$x = -3$", "$x = 2$", "$x = \\frac{16}{3}$"],
+                explanation: "Применом формула за квадрат бинома и разлику квадрата добијамо $(x^2 - 6x + 9) - (x^2 - 25) = 16 \\Rightarrow x^2 - 6x + 9 - x^2 + 25 = 16 \\Rightarrow -6x + 34 = 16 \\Rightarrow -6x = -18 \\Rightarrow x = 3$."
+            },
+            {
+                id: 9,
+                badge: "НЈ 45–46: Једначине које се своде на линеарне",
+                question: "Реши једначину $(2x + 3)(x - 4) = 2x^2 - 7$.",
+                correctAnswer: "$x = -1$",
+                options: ["$x = -1$", "$x = 1$", "$x = -5$", "$x = \\frac{19}{5}$"],
+                explanation: "Помножимо биноме на левој страни: $2x^2 - 8x + 3x - 12 = 2x^2 - 7 \\Rightarrow -5x - 12 = -7 \\Rightarrow -5x = 5 \\Rightarrow x = -1$."
+            },
+            {
+                id: 10,
+                badge: "НЈ 47: Правила за неједначине",
+                question: "Ако је $m > n$, која од следећих неједнакости је увек тачна?",
+                correctAnswer: "$-5m + 2 < -5n + 2$",
+                options: [
+                    "$-5m + 2 < -5n + 2$",
+                    "$-5m + 2 > -5n + 2$",
+                    "$3m - 4 < 3n - 4$",
+                    "$-m > -n$"
+                ],
+                explanation: "Множењем неједнакости $m > n$ негативним бројем $-5$ знак неједнакости се мења у супротан: $-5m < -5n$. Додавањем броја $2$ обема странама знак остаје исти: $-5m + 2 < -5n + 2$."
+            },
+            {
+                id: 11,
+                badge: "НЈ 48–50: Решавање линеарних неједначина",
+                question: "Реши неједначину $5 - 4x \\ge 17$ и запиши решење у облику интервала.",
+                correctAnswer: "$x \\in (-\\infty, -3]$",
+                options: [
+                    "$x \\in (-\\infty, -3]$",
+                    "$x \\in [-3, +\\infty)$",
+                    "$x \\in (-\\infty, -3)$",
+                    "$x \\in (-\\infty, 3]$"
+                ],
+                explanation: "Пребацивањем $5$ на десну страну добијамо $-4x \\ge 12$. Дељењем са $-4$ знак неједнакости се окреће: $x \\le -3$, односно $x \\in (-\\infty, -3]$."
+            },
+            {
+                id: 12,
+                badge: "НЈ 49–50: Линеарне неједначине са заградама",
+                question: "Одреди скуп решења неједначине $3(x - 2) - 2(2x + 1) < -5$.",
+                correctAnswer: "$x > -3$",
+                options: ["$x > -3$", "$x < -3$", "$x > 3$", "$x < 3$"],
+                explanation: "Ослободимо се заграда: $3x - 6 - 4x - 2 < -5 \\Rightarrow -x - 8 < -5 \\Rightarrow -x < 3$. Множењем са $-1$ добијамо $x > -3$."
+            },
+            {
+                id: 13,
+                badge: "НЈ 51: Сложеније линеарне неједначине",
+                question: "Који је највећи цео број $x$ који задовољава неједначину $\\frac{3x - 2}{4} - \\frac{x + 1}{2} < 1$?",
+                correctAnswer: "$7$",
+                options: ["$7$", "$8$", "$6$", "$9$"],
+                explanation: "Помножимо обе стране са $4$: $(3x - 2) - 2(x + 1) < 4 \\Rightarrow 3x - 2 - 2x - 2 < 4 \\Rightarrow x - 4 < 4 \\Rightarrow x < 8$. Највећи цео број строго мањи од $8$ је $7$."
+            },
+            {
+                id: 14,
+                badge: "НЈ 52: Специјални случајеви неједначина",
+                question: "Одреди скуп решења неједначине $4(x + 2) - 2(2x - 1) \\le 7$.",
+                correctAnswer: "Нема решења ($x \\in \\emptyset$)",
+                options: [
+                    "Нема решења ($x \\in \\emptyset$)",
+                    "Сваки реалан број ($x \\in \\mathbb{R}$)",
+                    "$x \\le 7$",
+                    "$x \\le -3$"
+                ],
+                explanation: "Сређивањем добијамо $4x + 8 - 4x + 2 \\le 7 \\Rightarrow 0 \\cdot x + 10 \\le 7 \\Rightarrow 10 \\le 7$, што је нетачна бројевна неједнакост. Зато неједначина нема решења ($x \\in \\emptyset$)."
+            },
+            {
+                id: 15,
+                badge: "НЈ 52–53: Примена неједначина у реалном проблему",
+                question: "Петар штеди за бицикл који кошта $18\\,500$ динара. Већ има уштеђено $6\\,500$ динара, а сваке недеље одваја по $1\\,400$ динара. После колико најмање целих недеља ће Петар имати довољно новца да купи бицикл?",
+                correctAnswer: "$9$ недеља",
+                options: ["$9$ недеља", "$8$ недеља", "$10$ недеља", "$7$ недеља"],
+                explanation: "Нека је $x$ број недеља. Постављамо неједначину $6\\,500 + 1\\,400x \\ge 18\\,500 \\Rightarrow 1\\,400x \\ge 12\\,000 \\Rightarrow x \\ge \\frac{60}{7} \\approx 8{,}57$. Пошто се тражи најмањи цео број недеља, одговор је $9$ недеља."
+            }
+        ];
+
+        // Стање апликације
+        let quizQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let studentName = "";
+        let studentClass = "";
+        let elapsedSeconds = 0;
+        let timerInterval = null;
+
+        const OPTION_LABELS = ["А", "Б", "В", "Г"];
+
+        // DOM елементи
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        const startForm = document.getElementById("start-form");
+        const inputName = document.getElementById("student-name");
+        const inputClass = document.getElementById("student-class");
+        const startError = document.getElementById("start-error");
+
+        const headerQuizInfo = document.getElementById("header-quiz-info");
+        const headerName = document.getElementById("header-student-name");
+        const headerClass = document.getElementById("header-student-class");
+        const headerTimer = document.getElementById("header-timer");
+
+        const questionCounter = document.getElementById("question-counter");
+        const answeredCounter = document.getElementById("answered-counter");
+        const progressBar = document.getElementById("progress-bar");
+        const questionNav = document.getElementById("question-nav");
+        const questionBadge = document.getElementById("question-badge");
+        const questionStatusBadge = document.getElementById("question-status-badge");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+
+        const btnPrev = document.getElementById("btn-prev");
+        const btnNext = document.getElementById("btn-next");
+        const btnFinish = document.getElementById("btn-finish");
+
+        const confirmModal = document.getElementById("confirm-modal");
+        const modalMessage = document.getElementById("modal-message");
+        const modalCancel = document.getElementById("modal-cancel");
+        const modalConfirm = document.getElementById("modal-confirm");
+
+        /**
+         * Fisher-Yates алгоритам за насумично мешање понуђених одговора.
+         */
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /**
+         * Форматирање секунди у MM:SS формат.
+         */
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+
+        /**
+         * Покретање и заустављање штоперице.
+         */
+        function startTimer() {
+            stopTimer();
+            elapsedSeconds = 0;
+            headerTimer.textContent = formatTime(elapsedSeconds);
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                headerTimer.textContent = formatTime(elapsedSeconds);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval !== null) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        /**
+         * Аутоматско KaTeX рендеровање формула ($...$ и $$...$$) у датом елементу.
+         */
+        function renderMath(element) {
+            try {
+                if (typeof renderMathInElement === "function") {
+                    renderMathInElement(element, {
+                        delimiters: [
+                            { left: "$$", right: "$$", display: true },
+                            { left: "$", right: "$", display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } catch (err) {
+                console.error("Грешка при KaTeX рендеровању:", err);
+            }
+        }
+
+        /**
+         * Покретање новог покушаја квиза.
+         */
+        function initQuiz() {
+            quizQuestions = ORIGINAL_QUESTIONS.map(q => ({
+                ...q,
+                shuffledOptions: shuffleArray(q.options)
+            }));
+            currentIndex = 0;
+            userAnswers = {};
+
+            startScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+
+            headerName.textContent = studentName;
+            headerClass.textContent = "Одељење: " + studentClass;
+            headerQuizInfo.classList.remove("hidden");
+
+            startTimer();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /**
+         * Приказ тренутног питања, опција и траке напретка.
+         */
+        function renderQuestion() {
+            const q = quizQuestions[currentIndex];
+            const total = quizQuestions.length;
+            const answeredCount = Object.keys(userAnswers).length;
+
+            questionCounter.textContent = `Задатак ${currentIndex + 1} од ${total}`;
+            answeredCounter.textContent = `Одговорено: ${answeredCount} / ${total}`;
+            progressBar.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+            questionBadge.textContent = q.badge;
+            const selectedOption = userAnswers[currentIndex];
+            if (selectedOption !== undefined) {
+                questionStatusBadge.textContent = "Одговорено ✓";
+                questionStatusBadge.className = "text-xs font-semibold text-emerald-600";
+            } else {
+                questionStatusBadge.textContent = "Није одговорено";
+                questionStatusBadge.className = "text-xs font-medium text-slate-400";
+            }
+
+            questionText.textContent = `${currentIndex + 1}. ${q.question}`;
+
+            optionsContainer.innerHTML = "";
+            q.shuffledOptions.forEach((optText, idx) => {
+                const isSelected = selectedOption === optText;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3.5 cursor-pointer ${
+                    isSelected
+                        ? "border-teal-600 bg-teal-50/75 shadow-xs"
+                        : "border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50"
+                }`;
+
+                const letterBadge = document.createElement("span");
+                letterBadge.className = `w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 transition ${
+                    isSelected
+                        ? "bg-teal-600 text-white"
+                        : "bg-slate-100 text-slate-600"
+                }`;
+                letterBadge.textContent = OPTION_LABELS[idx];
+
+                const textSpan = document.createElement("span");
+                textSpan.className = "text-base text-slate-800 font-medium leading-snug";
+                textSpan.textContent = optText;
+
+                btn.appendChild(letterBadge);
+                btn.appendChild(textSpan);
+
+                btn.addEventListener("click", () => {
+                    userAnswers[currentIndex] = optText;
+                    renderQuestion();
+                });
+
+                optionsContainer.appendChild(btn);
+            });
+
+            btnPrev.disabled = currentIndex === 0;
+            if (currentIndex === total - 1) {
+                btnNext.classList.add("hidden");
+            } else {
+                btnNext.classList.remove("hidden");
+            }
+
+            renderNavGrid();
+            renderMath(quizScreen);
+        }
+
+        /**
+         * Навигациона мрежа (дугмад 1–15).
+         */
+        function renderNavGrid() {
+            questionNav.innerHTML = "";
+            quizQuestions.forEach((_, idx) => {
+                const isCurrent = idx === currentIndex;
+                const isAnswered = userAnswers[idx] !== undefined;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = idx + 1;
+                btn.setAttribute("aria-label", `Задатак ${idx + 1}`);
+
+                let classes = "h-9 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center border ";
+                if (isCurrent) {
+                    classes += "bg-slate-900 text-white border-slate-900 ring-2 ring-teal-400 ring-offset-1";
+                } else if (isAnswered) {
+                    classes += "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100";
+                } else {
+                    classes += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                }
+                btn.className = classes;
+
+                btn.addEventListener("click", () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                });
+
+                questionNav.appendChild(btn);
+            });
+        }
+
+        /**
+         * Оријентациона оцена према скали:
+         * <40% = 1, 40–54% = 2, 55–69% = 3, 70–84% = 4, 85–100% = 5.
+         */
+        function getGradeInfo(percent) {
+            if (percent >= 85) {
+                return {
+                    label: "Одличан (5)",
+                    boxClass: "bg-emerald-50 border-emerald-200",
+                    titleClass: "text-emerald-700",
+                    valueClass: "text-emerald-900"
+                };
+            }
+            if (percent >= 70) {
+                return {
+                    label: "Врло добар (4)",
+                    boxClass: "bg-teal-50 border-teal-200",
+                    titleClass: "text-teal-700",
+                    valueClass: "text-teal-900"
+                };
+            }
+            if (percent >= 55) {
+                return {
+                    label: "Добар (3)",
+                    boxClass: "bg-sky-50 border-sky-200",
+                    titleClass: "text-sky-700",
+                    valueClass: "text-sky-900"
+                };
+            }
+            if (percent >= 40) {
+                return {
+                    label: "Довољан (2)",
+                    boxClass: "bg-amber-50 border-amber-200",
+                    titleClass: "text-amber-700",
+                    valueClass: "text-amber-900"
+                };
+            }
+            return {
+                label: "Недовољан (1)",
+                boxClass: "bg-rose-50 border-rose-200",
+                titleClass: "text-rose-700",
+                valueClass: "text-rose-900"
+            };
+        }
+
+        /**
+         * Приказ завршног извештаја са резултатима и поступним објашњењима.
+         */
+        function showResults() {
+            stopTimer();
+            confirmModal.classList.add("hidden");
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+
+            const total = quizQuestions.length;
+            let correctCount = 0;
+
+            quizQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correctAnswer) {
+                    correctCount++;
+                }
+            });
+
+            const percent = Math.round((correctCount / total) * 100);
+            const grade = getGradeInfo(percent);
+
+            document.getElementById("res-student-name").textContent = studentName;
+            document.getElementById("res-student-class").textContent = studentClass;
+            document.getElementById("res-date").textContent = new Date().toLocaleDateString("sr-RS", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            });
+            document.getElementById("res-time").textContent = formatTime(elapsedSeconds);
+
+            document.getElementById("res-score").textContent = `${correctCount} / ${total}`;
+            document.getElementById("res-percent").textContent = `${percent}%`;
+
+            const gradeBox = document.getElementById("res-grade-box");
+            gradeBox.className = `rounded-2xl p-5 border text-center ${grade.boxClass}`;
+            gradeBox.innerHTML = `
+                <p class="text-xs font-semibold uppercase tracking-wider ${grade.titleClass}">Оријентациона оцена</p>
+                <p class="text-2xl sm:text-3xl font-extrabold mt-1 ${grade.valueClass}">${grade.label}</p>
+            `;
+
+            const reviewContainer = document.getElementById("review-container");
+            reviewContainer.innerHTML = "";
+
+            quizQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correctAnswer;
+                const isUnanswered = userAns === undefined;
+
+                const card = document.createElement("article");
+                card.className = `bg-white rounded-2xl shadow-xs border p-5 sm:p-6 print-break-avoid print-clean ${
+                    isCorrect ? "border-emerald-200" : "border-rose-200"
+                }`;
+
+                const statusBadge = isCorrect
+                    ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Тачно</span>`
+                    : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Нетачно</span>`;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200/70">
+                            Задатак ${idx + 1} • ${q.badge}
+                        </span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-base font-semibold text-slate-900 leading-relaxed mb-4"></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-sm">
+                        <div class="p-3 rounded-xl border ${
+                            isCorrect
+                                ? "bg-emerald-50/70 border-emerald-200 text-emerald-900"
+                                : "bg-rose-50/70 border-rose-200 text-rose-900"
+                        }">
+                            <span class="block text-xs font-semibold opacity-75 mb-0.5">Твој одговор:</span>
+                            <span class="font-semibold user-ans-slot"></span>
+                        </div>
+                        <div class="p-3 rounded-xl border bg-emerald-50/50 border-emerald-200 text-emerald-900">
+                            <span class="block text-xs font-semibold opacity-75 mb-0.5">Тачан одговор:</span>
+                            <span class="font-semibold correct-ans-slot"></span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 text-sm text-slate-700 leading-relaxed">
+                        <span class="font-bold text-slate-900">Поступно објашњење: </span>
+                        <span class="explanation-slot"></span>
+                    </div>
+                `;
+
+                card.querySelector("p").textContent = q.question;
+                card.querySelector(".user-ans-slot").textContent = isUnanswered ? "Није одговорено" : userAns;
+                card.querySelector(".correct-ans-slot").textContent = q.correctAnswer;
+                card.querySelector(".explanation-slot").textContent = q.explanation;
+
+                reviewContainer.appendChild(card);
+            });
+
+            renderMath(resultScreen);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // --- ДОГАЂАЈИ ---
+
+        startForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            studentName = inputName.value.trim();
+            studentClass = inputClass.value.trim();
+
+            if (!studentName || !studentClass) {
+                startError.classList.remove("hidden");
+                return;
+            }
+            startError.classList.add("hidden");
+            initQuiz();
+        });
+
+        btnPrev.addEventListener("click", () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        });
+
+        btnNext.addEventListener("click", () => {
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        });
+
+        btnFinish.addEventListener("click", () => {
+            const unansweredCount = quizQuestions.length - Object.keys(userAnswers).length;
+            if (unansweredCount > 0) {
+                modalMessage.textContent = `Имаш још ${unansweredCount} неодговорених задатака. Можеш да се вратиш и допуниш одговоре или да одмах предаш домаћи задатак.`;
+                confirmModal.classList.remove("hidden");
+            } else {
+                showResults();
+            }
+        });
+
+        modalCancel.addEventListener("click", () => {
+            confirmModal.classList.add("hidden");
+        });
+
+        modalConfirm.addEventListener("click", () => {
+            showResults();
+        });
+
+        const handlePrint = () => window.print();
+        document.getElementById("btn-print").addEventListener("click", handlePrint);
+        document.getElementById("btn-print-bottom").addEventListener("click", handlePrint);
+
+        const handleRetry = () => initQuiz();
+        document.getElementById("btn-retry").addEventListener("click", handleRetry);
+        document.getElementById("btn-retry-bottom").addEventListener("click", handleRetry);
+
+        window.addEventListener("load", () => {
+            renderMath(document.body);
+        });
+    </script>
+</body>
+</html>
